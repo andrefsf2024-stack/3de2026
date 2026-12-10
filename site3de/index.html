@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>3De · Impressão 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#0d1220;--mu:#5b6478;--bd:#e2e6f0;--ac:#1e6bff;--ok:#12a150;--hero:#05070d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d16;--card:#121726;--tx:#eef1f8;--mu:#97a0b5;--bd:#232a3f}}
+:root[data-theme="dark"]{--bg:#0a0d16;--card:#121726;--tx:#eef1f8;--mu:#97a0b5;--bd:#232a3f}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Poppins,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#05070df2;backdrop-filter:blur(8px);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#05070d;z-index:30}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
+.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px}
+.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1;color:#6ea2ff}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--ac);color:#fff;font-weight:600;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;color:inherit;border:1px solid var(--bd)}
+button.sm{padding:6px 10px;font-size:13px}
+button.danger{background:#d92d3b}
+.cartb{position:relative;background:#ffffff18;padding:8px 12px}
+.cartb b{position:absolute;top:-6px;right:-6px;background:var(--ac);border-radius:99px;font-size:11px;padding:1px 6px}
+.hero{background:radial-gradient(circle at 70% 20%,#12307a 0,var(--hero) 60%);color:#fff;text-align:center;padding:64px 16px}
+.hero h1{font-size:clamp(28px,6vw,52px);margin:0 0 10px;line-height:1.1}
+.hero p{max-width:560px;margin:0 auto 24px;color:#c3cbe0}
+.promo{background:var(--ac);color:#fff;text-align:center;padding:8px 16px;font-weight:600;font-size:14px}
+section{max-width:1100px;margin:auto;padding:36px 16px}
+h2{font-size:26px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.img{aspect-ratio:1;background:linear-gradient(135deg,#0d1b3d,#1e6bff55);display:grid;place-items:center;position:relative;cursor:pointer}
+.img img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:#e8234a;color:#fff;border-radius:99px;font-size:12px;padding:2px 10px;font-weight:700}
+.badge.n{background:var(--ac);left:auto;right:10px}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb small{color:var(--mu)}.cb h3{margin:0;font-size:16px}
+.pr{font-weight:700;font-size:18px}.pr s{color:var(--mu);font-weight:400;font-size:14px;margin-left:6px}
+.cb button{margin-top:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input,textarea,select{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+label{font-size:13px;color:var(--mu);display:block;margin:10px 0 4px}
+.news{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.news .card{padding:16px}.news time{font-size:12px;color:var(--ac);font-weight:600}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.two{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}
+@media(max-width:600px){.two{grid-template-columns:1fr}.nav nav{display:none}}
+.ov{position:fixed;inset:0;background:#000a;z-index:50;display:none;justify-content:flex-end}
+.ov.on{display:flex}.ov.c{justify-content:center;align-items:center;padding:12px}
+.pan{background:var(--bg);width:min(460px,100%);height:100%;overflow:auto;padding:18px}
+.ov.c .pan{height:auto;max-height:94vh;border-radius:18px;width:min(640px,100%)}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.row span{flex:1}.row img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.tabs{display:flex;gap:8px;margin:10px 0}
+footer{background:var(--hero);color:#97a0b5;text-align:center;padding:28px 16px;font-size:14px}
+.muted{color:var(--mu)}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#topo"><svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><path d="M26 34A34 34 0 0 1 72 30" fill="none" stroke="#1e6bff" stroke-width="4" stroke-linecap="round"/><path d="M28 70A34 34 0 0 0 76 68" fill="none" stroke="#1e6bff" stroke-width="4" stroke-linecap="round"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Poppins,Arial,sans-serif">3De</text></svg><span>Impressão 3D</span></a>
+<nav><a href="#loja">Loja</a><a href="#novidades">Novidades</a><a href="#personalizado">Personalizado</a><a href="#contacto">Contacto</a></nav>
+<button class="ghost sm" id="adminBtn" hidden style="color:#fff;border-color:#ffffff44">Gerir</button>
+<button class="cartb" id="cartBtn" aria-label="Carrinho">Carrinho <b id="cnt">0</b></button>
+</div></header>
+<div class="promo" id="promo" hidden></div>
+<div class="hero" id="topo"><h1>Ideias reais, <span style="color:#6ea2ff">impressas em 3D</span></h1><p>Peças únicas, decoração, utilitários e protótipos feitos com precisão e carinho. Escolha da loja ou peça algo à sua medida.</p><a class="btn" href="#loja">Ver produtos</a> <a class="btn ghost" href="#personalizado" style="color:#fff;border-color:#ffffff55">Pedir peça personalizada</a></div>
+
+<section id="loja"><h2>Loja</h2>
+<div class="chips" id="chips"></div>
+<input id="q" placeholder="Pesquisar produtos…" style="margin-bottom:16px">
+<div class="grid" id="grid"></div><p class="muted" id="empty" hidden>Ainda não há produtos nesta categoria.</p></section>
+
+<section id="novidades"><h2>Novidades e promoções</h2><div class="news" id="news"></div><p class="muted" id="nonews" hidden>Em breve novidades por aqui.</p></section>
+
+<section id="personalizado"><div class="box"><h2>Peça personalizada</h2><p class="muted">Tem uma ideia, um modelo 3D ou uma peça para reparar? Descreva-a e respondemos com orçamento.</p>
+<div class="two"><div><label>Nome</label><input id="cn"></div><div><label>Telemóvel ou email</label><input id="cc"></div></div>
+<label>Descrição (medidas, cor, material, quantidade…)</label><textarea id="cd" rows="4"></textarea>
+<p style="margin:14px 0 0"><button id="cw">Enviar por WhatsApp</button> <button class="ghost" id="ce">Enviar por email</button></p></div></section>
+
+<section id="contacto"><div class="box"><h2>Contacto</h2><p id="ct" class="muted"></p></div></section>
+<footer>© <span id="yr"></span> 3De · Impressão 3D · Portugal</footer>
+
+<div class="ov" id="cartOv"><div class="pan"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Carrinho</h2><button class="ghost sm" data-close>Fechar</button></div><div id="cartList"></div>
+<div id="cartForm" hidden><div class="two"><div><label>Nome</label><input id="on"></div><div><label>Telemóvel</label><input id="op"></div></div><label>Email</label><input id="oe"><label>Morada de entrega</label><textarea id="oa" rows="2"></textarea><label>Notas</label><textarea id="ono" rows="2"></textarea>
+<p><button id="ow">Encomendar por WhatsApp</button> <button class="ghost" id="oemail">Por email</button></p></div></div></div>
+
+<div class="ov c" id="prodOv"><div class="pan" id="prodBody"></div></div>
+
+<div class="ov c" id="admOv"><div class="pan"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Gestão da loja</h2><button class="ghost sm" data-close>Fechar</button></div>
+<div class="tabs"><button class="sm" data-t="p">Produtos</button><button class="sm ghost" data-t="n">Novidades</button><button class="sm ghost" data-t="s">Definições</button></div><div class="box" style="margin-bottom:12px"><small class="muted">As alterações ficam guardadas neste navegador. Para as publicar: <b>Exportar</b> e substitua o ficheiro <code>produtos.js</code> no seu alojamento.</small><p style="margin:8px 0 0"><button class="sm" id="exportBtn">Exportar produtos.js</button> <button class="ghost sm" id="resetBtn">Descartar alterações</button></p></div><div id="admBody"></div></div></div>
+
+<script src="produtos.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>Number(n||0).toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
+let db=null,assets=null,products=[],news=[],cfg={},cat="Todos",cart={},admin=false,tab="p",edit=null;
+try{cart=JSON.parse(localStorage.getItem("c3de")||"{}")}catch(e){}
+const saveCart=()=>{try{localStorage.setItem("c3de",JSON.stringify(cart))}catch(e){}$("#cnt").textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+const cube='<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#6ea2ff" stroke-width="1.3"><path d="M12 2l9 5v10l-9 5-9-5V7z M12 12l9-5 M12 12v10 M12 12L3 7"/></svg>';
+const imgOf=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:cube;
+const cats=()=>["Todos",...new Set(products.map(p=>p.category).filter(Boolean))];
+function openOv(id){$(id).classList.add("on")}
+document.addEventListener("click",e=>{if(e.target.matches("[data-close]")||e.target.classList.contains("ov"))e.target.closest(".ov")?.classList.remove("on")||document.querySelectorAll(".ov").forEach(o=>o.classList.remove("on"))});
+
+function render(){
+ const pr=$("#promo");pr.hidden=!cfg.banner;pr.textContent=cfg.banner||"";
+ $("#chips").innerHTML=cats().map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ const q=$("#q").value.toLowerCase();
+ const list=products.filter(p=>p.available!==false&&(cat==="Todos"||p.category===cat)&&(p.name+" "+(p.description||"")).toLowerCase().includes(q));
+ $("#empty").hidden=list.length>0;
+ $("#grid").innerHTML=list.map(p=>`<div class="card"><div class="img" data-view="${p.id}">${imgOf(p)}${p.oldPrice>p.price?`<span class="badge">-${Math.round(100-p.price/p.oldPrice*100)}%</span>`:""}${p.featured?'<span class="badge n">Destaque</span>':""}</div><div class="cb"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><div class="pr">${eur(p.price)}${p.oldPrice>p.price?`<s>${eur(p.oldPrice)}</s>`:""}</div><button data-add="${p.id}">Adicionar</button></div></div>`).join("");
+ const ns=[...news].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("#nonews").hidden=ns.length>0;
+ $("#news").innerHTML=ns.map(n=>`<div class="card"><time>${esc(n.date||"")}</time><h3 style="margin:4px 0">${esc(n.title)}</h3><p class="muted" style="margin:0">${esc(n.text)}</p></div>`).join("");
+ $("#ct").innerHTML=`${cfg.whatsapp?"WhatsApp: "+esc(cfg.whatsapp)+"<br>":""}${cfg.email?"Email: "+esc(cfg.email)+"<br>":""}${cfg.about?esc(cfg.about):"Contacte-nos para encomendas e orçamentos."}`;
+ saveCart();renderCart();if($("#admOv").classList.contains("on"))renderAdmin();
+}
+function renderCart(){
+ const items=Object.entries(cart).map(([id,n])=>({p:products.find(x=>x.id===id),n})).filter(x=>x.p);
+ const tot=items.reduce((a,x)=>a+x.p.price*x.n,0);
+ $("#cartList").innerHTML=items.length?items.map(x=>`<div class="row"><span>${esc(x.p.name)}<br><small class="muted">${eur(x.p.price)}</small></span><button class="ghost sm" data-dec="${x.p.id}">−</button>${x.n}<button class="ghost sm" data-add="${x.p.id}">+</button></div>`).join("")+`<p class="pr">Total: ${eur(tot)}</p>`:'<p class="muted">O carrinho está vazio.</p>';
+ $("#cartForm").hidden=!items.length;
+}
+function orderText(){
+ const items=Object.entries(cart).map(([id,n])=>({p:products.find(x=>x.id===id),n})).filter(x=>x.p);
+ return `Nova encomenda 3De\n\n`+items.map(x=>`${x.n}× ${x.p.name} (${eur(x.p.price*x.n)})`).join("\n")+`\n\nTotal: ${eur(items.reduce((a,x)=>a+x.p.price*x.n,0))}\n\nNome: ${$("#on").value}\nTelemóvel: ${$("#op").value}\nEmail: ${$("#oe").value}\nMorada: ${$("#oa").value}\nNotas: ${$("#ono").value}`;
+}
+const send=(t,sub,how)=>{const num=(cfg.whatsapp||"").replace(/\D/g,"");
+ const url=how==="w"?(num?`https://wa.me/${num}?text=${encodeURIComponent(t)}`:`https://wa.me/?text=${encodeURIComponent(t)}`):`mailto:${cfg.email||""}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(t)}`;
+ window.open(url,"_blank")};
+$("#ow").onclick=()=>send(orderText(),"Encomenda 3De","w");
+$("#oemail").onclick=()=>send(orderText(),"Encomenda 3De","e");
+const reqText=()=>`Pedido personalizado 3De\n\nNome: ${$("#cn").value}\nContacto: ${$("#cc").value}\n\n${$("#cd").value}`;
+$("#cw").onclick=()=>send(reqText(),"Pedido personalizado","w");
+$("#ce").onclick=()=>send(reqText(),"Pedido personalizado","e");
+$("#q").oninput=render;$("#cartBtn").onclick=()=>openOv("#cartOv");$("#yr").textContent=new Date().getFullYear();
+
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.cat){cat=t.dataset.cat;render()}
+ if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;render()}
+ if(t.dataset.dec){cart[t.dataset.dec]--;if(cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];render()}
+ const v=t.closest("[data-view]");if(v){const p=products.find(x=>x.id===v.dataset.view);$("#prodBody").innerHTML=`<div style="text-align:right"><button class="ghost sm" data-close>Fechar</button></div><div class="img" style="border-radius:14px;overflow:hidden;cursor:default;max-height:60vh">${imgOf(p)}</div><h2 style="margin:14px 0 4px">${esc(p.name)}</h2><small class="muted">${esc(p.category)}</small><p>${esc(p.description)}</p><p class="pr">${eur(p.price)}${p.oldPrice>p.price?`<s>${eur(p.oldPrice)}</s>`:""}</p><button data-add="${p.id}">Adicionar ao carrinho</button>`;openOv("#prodOv")}
+});
+
+/* ---------- Admin ---------- */
+$("#adminBtn").onclick=()=>{renderAdmin();openOv("#admOv")};
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;edit=null;document.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("ghost",x!==b));renderAdmin()});
+const val=id=>$("#"+id).value;
+function renderAdmin(){
+ const B=$("#admBody");
+ if(tab==="p"){const p=edit||{};
+  B.innerHTML=`<div class="box"><b>${edit&&edit.id?"Editar":"Novo"} produto</b><label>Nome</label><input id="f_name" value="${esc(p.name)}"><div class="two"><div><label>Categoria</label><input id="f_cat" list="cl" value="${esc(p.category)}"><datalist id="cl">${cats().slice(1).map(c=>`<option value="${esc(c)}">`).join("")}</datalist></div><div><label>Preço (€)</label><input id="f_price" type="number" step="0.01" value="${p.price??""}"></div></div><div class="two"><div><label>Preço antigo (para promoção)</label><input id="f_old" type="number" step="0.01" value="${p.oldPrice||""}"></div><div><label>Imagem (escolher ficheiro; carregue-o para a pasta img/)</label><input id="f_file" type="file" accept="image/*"></div></div><label>Ou endereço da imagem (https)</label><input id="f_img" value="${esc(p.image)}"><label>Descrição</label><textarea id="f_desc" rows="3">${esc(p.description)}</textarea><label><input type="checkbox" id="f_feat" style="width:auto" ${p.featured?"checked":""}> Destaque</label><label><input type="checkbox" id="f_av" style="width:auto" ${p.available!==false?"checked":""}> Disponível</label><p id="msg" class="muted"></p><button id="saveP">Guardar</button> ${edit?'<button class="ghost" id="cancelP">Cancelar</button>':""}</div>`+products.map(x=>`<div class="row">${x.image?`<img src="${esc(x.image)}" alt="">`:""}<span>${esc(x.name)}<br><small class="muted">${eur(x.price)} · ${esc(x.category)}${x.available===false?" · indisponível":""}</small></span><button class="ghost sm" data-ep="${x.id}">Editar</button><button class="danger sm" data-dp="${x.id}">${x._c?"Confirmar":"Remover"}</button></div>`).join("");
+  $("#saveP").onclick=saveP;if(edit)$("#cancelP").onclick=()=>{edit=null;renderAdmin()};
+ }else if(tab==="n"){
+  B.innerHTML=`<div class="box"><b>Nova novidade ou promoção</b><label>Título</label><input id="n_t"><label>Texto</label><textarea id="n_x" rows="3"></textarea><p><button id="saveN">Publicar</button></p></div>`+news.map(n=>`<div class="row"><span>${esc(n.title)}<br><small class="muted">${esc(n.date)}</small></span><button class="danger sm" data-dn="${n.id}">Remover</button></div>`).join("");
+  $("#saveN").onclick=()=>{if(!val("n_t"))return;news.push({id:uid(),title:val("n_t"),text:val("n_x"),date:new Date().toISOString().slice(0,10)});commit()};
+ }else{
+  B.innerHTML=`<div class="box"><b>Definições</b><label>Faixa de promoção no topo (vazio para esconder)</label><input id="s_b" value="${esc(cfg.banner)}"><label>WhatsApp (com indicativo, ex.: 351912345678)</label><input id="s_w" value="${esc(cfg.whatsapp)}"><label>Email</label><input id="s_e" value="${esc(cfg.email)}"><label>Texto de contacto</label><textarea id="s_a" rows="2">${esc(cfg.about)}</textarea><p><button id="saveS">Guardar</button></p></div>`;
+  $("#saveS").onclick=()=>{cfg={banner:val("s_b"),whatsapp:val("s_w"),email:val("s_e"),about:val("s_a")};commit()};
+ }
+}
+const uid=()=>"p"+Date.now().toString(36);
+function commit(){try{localStorage.setItem("d3de",JSON.stringify(snap()))}catch(e){}render()}
+const snap=()=>({cfg,products:products.map(({_c,...p})=>p),news});
+function saveP(){
+ const m=$("#msg");let image=val("f_img");const f=$("#f_file").files[0];if(f)image="img/"+f.name;
+ const d={name:val("f_name"),category:val("f_cat")||"Geral",price:parseFloat(val("f_price"))||0,oldPrice:parseFloat(val("f_old"))||0,image,description:val("f_desc"),featured:$("#f_feat").checked,available:$("#f_av").checked};
+ if(!d.name){m.textContent="Indique o nome.";return}
+ if(edit&&edit.id)Object.assign(products.find(x=>x.id===edit.id),d);else products.push({id:uid(),...d});
+ edit=null;commit();
+}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.ep){edit=products.find(x=>x.id===t.dataset.ep);renderAdmin()}
+ if(t.dataset.dp){const p=products.find(x=>x.id===t.dataset.dp);if(!p._c){p._c=1;renderAdmin();return}products=products.filter(x=>x.id!==p.id);commit()}
+ if(t.dataset.dn){news=news.filter(n=>n.id!==t.dataset.dn);commit()}
+});
+$("#exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["window.DATA="+JSON.stringify(snap(),null,1)+";"],{type:"text/javascript"}));a.download="produtos.js";a.click()};
+$("#resetBtn").onclick=()=>{try{localStorage.removeItem("d3de")}catch(e){}location.reload()};
+const D=window.DATA||{};cfg=D.cfg||{};products=D.products||[];news=D.news||[];
+if(location.hash==="#admin"){try{const d=JSON.parse(localStorage.getItem("d3de")||"null");if(d){products=d.products;news=d.news;cfg=d.cfg}}catch(e){}$("#adminBtn").hidden=false}
+render();
+</script>
+</body>
+</html>

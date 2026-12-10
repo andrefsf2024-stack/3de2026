@@ -1,0 +1,21 @@
+SITE 3De - IMPRESSAO 3D
+
+FICHEIROS
+- index.html   a pagina da loja
+- produtos.js  produtos, novidades e contactos (os dados do site)
+- img/         fotografias dos produtos
+
+PUBLICAR
+Envie a pasta inteira para qualquer alojamento (o do seu dominio, Netlify, GitHub Pages...).
+A pagina abre em https://oseudominio.pt/
+
+EDITAR PRODUTOS
+1. Abra https://oseudominio.pt/#admin  (aparece o botao "Gerir")
+2. Adicione, edite ou remova produtos, novidades e definicoes (ponha aqui o seu WhatsApp e email).
+3. Para as fotografias: carregue os ficheiros para a pasta img/ do alojamento e,
+   no produto, escolha o mesmo ficheiro.
+4. Clique "Exportar produtos.js" e substitua o ficheiro produtos.js no alojamento.
+
+As alteracoes so ficam visiveis ao publico depois de substituir o produtos.js.
+Quem abrir #admin so altera a sua propria copia no navegador, por isso nao e preciso palavra-passe no site.
+As encomendas e pedidos personalizados chegam por WhatsApp ou email.

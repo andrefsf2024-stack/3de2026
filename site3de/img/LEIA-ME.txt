@@ -1,0 +1,2 @@
+Coloque aqui as fotografias dos produtos (ex.: vaso.jpg).
+No painel de gestão escolha o mesmo ficheiro e o site usa img/vaso.jpg.
